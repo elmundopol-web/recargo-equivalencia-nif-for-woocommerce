@@ -1,0 +1,8 @@
+# PUBLIC repository: only the free plugin is tracked.
+# Everything else (Pro add-on, license key lists, build scripts with the key seed,
+# dist/ ZIPs, tests, node_modules) is ignored on purpose. Do not remove the first rule.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/recargo-equivalencia-nif-for-woocommerce/
