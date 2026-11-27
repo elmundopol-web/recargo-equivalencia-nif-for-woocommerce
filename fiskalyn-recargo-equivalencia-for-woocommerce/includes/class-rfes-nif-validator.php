@@ -9,7 +9,7 @@
  * - Corporate & Entity CIF (A-H, J, N, P-S, U, V, W + 7 digits + even/odd checksum)
  * - Entity classification for Article 149 LIVA (Recargo de Equivalencia eligibility)
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -73,7 +73,7 @@ class RFES_NIF_Validator {
 				'normalized'  => '',
 				'type'        => 'invalid',
 				'entity_type' => 'unknown',
-				'error'       => __( 'El campo NIF / NIE / CIF está vacío.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'El campo NIF / NIE / CIF está vacío.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -83,7 +83,7 @@ class RFES_NIF_Validator {
 				'normalized'  => $norm,
 				'type'        => 'invalid',
 				'entity_type' => 'unknown',
-				'error'       => __( 'El NIF / NIE / CIF español debe tener exactamente 9 caracteres.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'El NIF / NIE / CIF español debe tener exactamente 9 caracteres.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -108,7 +108,7 @@ class RFES_NIF_Validator {
 				'normalized'  => $norm,
 				'type'        => 'invalid',
 				'entity_type' => 'persona_fisica',
-				'error'       => __( 'La letra de control del DNI / NIF no es correcta.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'La letra de control del DNI / NIF no es correcta.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -138,7 +138,7 @@ class RFES_NIF_Validator {
 				'normalized'  => $norm,
 				'type'        => 'invalid',
 				'entity_type' => 'persona_fisica',
-				'error'       => __( 'La letra de control del NIE no es correcta.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'La letra de control del NIE no es correcta.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -164,7 +164,7 @@ class RFES_NIF_Validator {
 				'normalized'  => $norm,
 				'type'        => 'invalid',
 				'entity_type' => 'persona_fisica',
-				'error'       => __( 'El dígito o letra de control del NIF especial (K/L/M) no es válido.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'El dígito o letra de control del NIF especial (K/L/M) no es válido.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -209,7 +209,7 @@ class RFES_NIF_Validator {
 				'normalized'  => $norm,
 				'type'        => 'invalid',
 				'entity_type' => $entity_type,
-				'error'       => __( 'El carácter de control del CIF no es válido.', 'recargo-equivalencia-nif-for-woocommerce' ),
+				'error'       => __( 'El carácter de control del CIF no es válido.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			);
 		}
 
@@ -218,7 +218,7 @@ class RFES_NIF_Validator {
 			'normalized'  => $norm,
 			'type'        => 'invalid',
 			'entity_type' => 'unknown',
-			'error'       => __( 'El formato del NIF / NIE / CIF introducido no es válido.', 'recargo-equivalencia-nif-for-woocommerce' ),
+			'error'       => __( 'El formato del NIF / NIE / CIF introducido no es válido.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 		);
 	}
 

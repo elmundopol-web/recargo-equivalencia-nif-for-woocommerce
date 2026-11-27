@@ -12,7 +12,7 @@
  *    on both 'woocommerce_checkout_create_order' and 'woocommerce_store_api_checkout_update_order_from_request'
  *    using exclusively $order->update_meta_data() and $order->get_meta().
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -89,7 +89,7 @@ class RFES_Classic_Checkout {
 			return;
 		}
 
-		$label = ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'recargo-equivalencia-nif-for-woocommerce' );
+		$label = ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 
 		// WooCommerce only runs validate_callback on non-empty values, so the field itself must be
 		// registered as required when the customer's regime needs a tax ID (e.g. Recargo de Equivalencia).
@@ -104,7 +104,7 @@ class RFES_Classic_Checkout {
 				'label'             => $label,
 				'optionalLabel'     => sprintf(
 					/* translators: %s: field label (e.g. NIF / NIE / CIF) */
-					__( '%s (opcional)', 'recargo-equivalencia-nif-for-woocommerce' ),
+					__( '%s (opcional)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 					$label
 				),
 				'location'          => 'contact',
@@ -113,7 +113,7 @@ class RFES_Classic_Checkout {
 				// The Additional Checkout Fields API does not allow 'placeholder' (WC 8.6+ triggers _doing_it_wrong).
 				'attributes'        => array(
 					'autocomplete' => 'tax-id',
-					'title'        => __( 'Formato: 12345678Z (DNI), X1234567L (NIE) o B12345678 (CIF)', 'recargo-equivalencia-nif-for-woocommerce' ),
+					'title'        => __( 'Formato: 12345678Z (DNI), X1234567L (NIE) o B12345678 (CIF)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 				),
 				'sanitize_callback' => function ( $field_value ) {
 					return RFES_NIF_Validator::normalize( $field_value );
@@ -223,8 +223,8 @@ class RFES_Classic_Checkout {
 
 		$fields['billing_rfes_tax_id'] = array(
 			'type'        => 'text',
-			'label'       => ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'recargo-equivalencia-nif-for-woocommerce' ),
-			'placeholder' => ! empty( $settings['nif_field_placeholder'] ) ? $settings['nif_field_placeholder'] : __( 'Ej: 12345678Z o B12345678', 'recargo-equivalencia-nif-for-woocommerce' ),
+			'label'       => ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
+			'placeholder' => ! empty( $settings['nif_field_placeholder'] ) ? $settings['nif_field_placeholder'] : __( 'Ej: 12345678Z o B12345678', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			'required'    => $is_required,
 			'class'       => array( 'form-row-wide', 'rfes-nif-field-row' ),
 			'clear'       => true,
@@ -288,7 +288,7 @@ class RFES_Classic_Checkout {
 		$is_required = (bool) apply_filters( 'rfes_is_nif_required_for_checkout', $is_required, $regime, $settings );
 
 		if ( $is_required && empty( $clean_nif ) ) {
-			$errors[] = __( 'Por favor, introduce tu NIF, NIE o CIF para continuar con el régimen fiscal seleccionado.', 'recargo-equivalencia-nif-for-woocommerce' );
+			$errors[] = __( 'Por favor, introduce tu NIF, NIE o CIF para continuar con el régimen fiscal seleccionado.', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 			return $errors;
 		}
 
@@ -301,7 +301,7 @@ class RFES_Classic_Checkout {
 
 			// Enforce Art. 149 LIVA: corporate CIFs (S.L., S.A., etc.) cannot use Recargo de Equivalencia.
 			if ( 're' === $regime && 'yes' === $settings['block_corporate_cif_re'] && ! RFES_NIF_Validator::can_apply_recargo_equivalencia( $clean_nif ) ) {
-				$errors[] = __( 'Según el Art. 149 de la Ley del IVA, las sociedades mercantiles (CIF de S.L., S.A., etc.) no pueden tributar en Recargo de Equivalencia (reservado a personas físicas autónomas o Comunidades de Bienes).', 'recargo-equivalencia-nif-for-woocommerce' );
+				$errors[] = __( 'Según el Art. 149 de la Ley del IVA, las sociedades mercantiles (CIF de S.L., S.A., etc.) no pueden tributar en Recargo de Equivalencia (reservado a personas físicas autónomas o Comunidades de Bienes).', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 			}
 		}
 
@@ -433,14 +433,14 @@ class RFES_Classic_Checkout {
 	public static function get_regime_label( $regime ) {
 		switch ( $regime ) {
 			case 're':
-				return __( 'Minorista con Recargo de Equivalencia', 'recargo-equivalencia-nif-for-woocommerce' );
+				return __( 'Minorista con Recargo de Equivalencia', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 			case 'irpf':
-				return __( 'Profesional / Empresa con Retención IRPF', 'recargo-equivalencia-nif-for-woocommerce' );
+				return __( 'Profesional / Empresa con Retención IRPF', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 			case 'empresa':
-				return __( 'Empresa / Profesional (Factura con NIF/CIF)', 'recargo-equivalencia-nif-for-woocommerce' );
+				return __( 'Empresa / Profesional (Factura con NIF/CIF)', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 			case 'particular':
 			default:
-				return __( 'Particular / Régimen General IVA', 'recargo-equivalencia-nif-for-woocommerce' );
+				return __( 'Particular / Régimen General IVA', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 		}
 	}
 
@@ -464,29 +464,29 @@ class RFES_Classic_Checkout {
 		?>
 		<div class="rfes-admin-order-box" style="margin-top:12px;padding:10px 12px;background:#f0fdf4;border-left:4px solid #0f766e;border-radius:4px;">
 			<p style="margin:0 0 4px;">
-				<strong><?php esc_html_e( 'Datos Fiscales España:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong>
+				<strong><?php esc_html_e( 'Datos Fiscales España:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong>
 			</p>
 			<?php if ( ! empty( $tax_id ) ) : ?>
 				<p style="margin:2px 0;">
-					<strong><?php esc_html_e( 'NIF / NIE / CIF:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong>
+					<strong><?php esc_html_e( 'NIF / NIE / CIF:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong>
 					<code><?php echo esc_html( $tax_id ); ?></code>
 				</p>
 			<?php endif; ?>
 			<?php if ( ! empty( $regime ) ) : ?>
 				<p style="margin:2px 0;">
-					<strong><?php esc_html_e( 'Régimen:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong>
+					<strong><?php esc_html_e( 'Régimen:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong>
 					<?php echo esc_html( self::get_regime_label( $regime ) ); ?>
 				</p>
 			<?php endif; ?>
 			<?php if ( is_array( $breakdown ) && ! empty( $breakdown['total_re_quota'] ) && (float) $breakdown['total_re_quota'] > 0 ) : ?>
 				<p style="margin:2px 0;">
-					<strong><?php esc_html_e( 'Total Recargo Equivalencia:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong>
+					<strong><?php esc_html_e( 'Total Recargo Equivalencia:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong>
 					<?php echo wp_kses_post( wc_price( (float) $breakdown['total_re_quota'], array( 'currency' => $order->get_currency() ) ) ); ?>
 				</p>
 			<?php endif; ?>
 			<?php if ( is_array( $breakdown ) && ! empty( $breakdown['irpf_quota'] ) && (float) $breakdown['irpf_quota'] > 0 ) : ?>
 				<p style="margin:2px 0;">
-					<strong><?php esc_html_e( 'Retención IRPF Aplicada:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong>
+					<strong><?php esc_html_e( 'Retención IRPF Aplicada:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong>
 					-<?php echo wp_kses_post( wc_price( (float) $breakdown['irpf_quota'], array( 'currency' => $order->get_currency() ) ) ); ?>
 					(<?php echo esc_html( (string) $breakdown['irpf_rate'] ); ?>%)
 				</p>
@@ -510,7 +510,7 @@ class RFES_Classic_Checkout {
 		$tax_id = (string) $order->get_meta( '_rfes_tax_id', true );
 		if ( ! empty( $tax_id ) ) {
 			$settings = RFES_Plugin::get_settings();
-			$label    = ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'recargo-equivalencia-nif-for-woocommerce' );
+			$label    = ! empty( $settings['nif_field_label'] ) ? $settings['nif_field_label'] : __( 'NIF / NIE / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 
 			$total_rows['rfes_tax_id'] = array(
 				'label' => esc_html( $label ) . ':',
@@ -542,14 +542,14 @@ class RFES_Classic_Checkout {
 		}
 
 		if ( $plain_text ) {
-			echo "\n" . esc_html__( 'NIF / NIE / CIF:', 'recargo-equivalencia-nif-for-woocommerce' ) . ' ' . esc_html( $tax_id ) . "\n";
-			echo esc_html__( 'Régimen Fiscal:', 'recargo-equivalencia-nif-for-woocommerce' ) . ' ' . esc_html( self::get_regime_label( $regime ) ) . "\n";
+			echo "\n" . esc_html__( 'NIF / NIE / CIF:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . ' ' . esc_html( $tax_id ) . "\n";
+			echo esc_html__( 'Régimen Fiscal:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . ' ' . esc_html( self::get_regime_label( $regime ) ) . "\n";
 			return;
 		}
 
-		echo '<p style="margin:12px 0;"><strong>' . esc_html__( 'NIF / NIE / CIF:', 'recargo-equivalencia-nif-for-woocommerce' ) . '</strong> ' . esc_html( $tax_id );
+		echo '<p style="margin:12px 0;"><strong>' . esc_html__( 'NIF / NIE / CIF:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . '</strong> ' . esc_html( $tax_id );
 		if ( ! empty( $regime ) && 'particular' !== $regime ) {
-			echo ' &mdash; <strong>' . esc_html__( 'Régimen Fiscal:', 'recargo-equivalencia-nif-for-woocommerce' ) . '</strong> ' . esc_html( self::get_regime_label( $regime ) );
+			echo ' &mdash; <strong>' . esc_html__( 'Régimen Fiscal:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . '</strong> ' . esc_html( self::get_regime_label( $regime ) );
 		}
 		echo '</p>';
 	}

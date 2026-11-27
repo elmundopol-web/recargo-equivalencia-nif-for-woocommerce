@@ -1,0 +1,358 @@
+# Copyright (C) 2026 polmichael
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fiskalyn-recargo-equivalencia-for-woocommerce\n"
+"Last-Translator: polmichael\n"
+"Language-Team: polmichael\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T07:47:34+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: fiskalyn-recargo-equivalencia-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php
+msgid "Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php
+msgid "Fiskalyn para WooCommerce: aplica el Recargo de Equivalencia por rol de cliente minorista (con filtro geográfico Península/Baleares) y añade validación algorítmica oficial de NIF, NIE y CIF en el checkout. 100% compatible con HPOS."
+msgstr ""
+
+#. Author of the plugin
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php
+msgid "polmichael"
+msgstr ""
+
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php:179
+msgid "Recargo de Equivalencia y NIF/CIF requiere que WooCommerce esté instalado y activo."
+msgstr ""
+
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php:192
+msgid "Ajustes Fiscales"
+msgstr ""
+
+#: fiskalyn-recargo-equivalencia-for-woocommerce.php:197
+msgid "Versión Pro (Bloques + IRPF + Multitasa)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:33
+msgid "Fiskalyn (Recargo de Equivalencia y NIF/CIF)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:34
+msgid "Fiscalidad España"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:102
+msgid "Ajustes de Fiscalidad España guardados correctamente."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:112
+msgid "No tienes permisos suficientes para acceder a esta página."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:121
+msgid "1. Recargo de Equivalencia y NIF/CIF"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:125
+msgid "2. Selector en Bloques, Multitasa e IRPF (Pro)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:134
+msgid "Fiskalyn — Recargo de Equivalencia y NIF/CIF"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:135
+msgid "Gestión fiscal para WooCommerce compatible con HPOS: Recargo de Equivalencia con filtro geográfico (Península/Baleares) y validación algorítmica de NIF, NIE y CIF."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:140
+msgid "ADD-ON PRO ACTIVO"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:142
+msgid "VERSIÓN FREE"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:192
+msgid "A. Configuración del Recargo de Equivalencia (Por Rol de Usuario)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:194
+msgid "El Recargo de Equivalencia se aplica automáticamente sobre la base imponible neta post-descuento solo cuando la dirección fiscal/envío está en España (excluyendo Canarias, Ceuta y Melilla)."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:199
+msgid "Activar Recargo de Equivalencia"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:203
+msgid "Aplicar Recargo de Equivalencia a los clientes minoristas asignados"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:208
+msgid "Roles sujetos a Recargo de Equivalencia"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:218
+msgid "También puedes activar el Recargo de Equivalencia para un cliente individual desde Usuarios -> Editar Usuario."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:224
+msgid "Tramo IVA General (%)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:228
+msgid "Recargo Equivalencia (%):"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:231
+msgid "Por defecto en España: productos con 21% de IVA llevan un +5,2% de Recargo de Equivalencia."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:236
+msgid "Formato del Concepto en Carrito y Factura"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:240
+msgid "Variables disponibles: {rate} (porcentaje R.E., ej: 5,2), {base} (base imponible neta del tramo), {iva} (tipo de IVA, ej: 21)."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:245
+msgid "Restricción Legal Art. 149 Ley del IVA"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:249
+msgid "Impedir aplicar Recargo de Equivalencia si el cliente introduce un CIF de Sociedad Mercantil (S.L., S.A., etc.)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:257
+msgid "B. Campo y Validación Algorítmica de NIF / NIE / CIF"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:260
+msgid "Mostrar Campo NIF / NIE / CIF"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:264
+msgid "Añadir campo NIF / NIE / CIF en los datos de facturación del checkout y guardarlo en el pedido (HPOS)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:269
+msgid "Etiqueta del Campo"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:275
+msgid "Texto de Ejemplo (Placeholder)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:281
+msgid "Obligatoriedad del NIF / CIF"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:284
+msgid "Obligatorio solo cuando aplica Recargo de Equivalencia (Opcional para particulares)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:285
+msgid "Obligatorio siempre para todos los compradores"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:286
+msgid "Opcional siempre"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:291
+msgid "Validación Oficial AEAT (Módulo 23 y CIF)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:295
+msgid "Verificar algorítmicamente la letra o dígito de control de DNI, NIE y CIF cuando el país de facturación es España (ES)"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:300
+msgid "Limpieza al Desinstalar"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:304
+msgid "Eliminar ajustes del plugin y el rol minorista si se desinstala el plugin"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:312
+msgid "Guardar Ajustes Fiscales"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:327
+msgid "Automatiza el Checkout de Bloques, Multitasa (21% / 10% / 4% + Envío) y Retención de IRPF con el Add-on Pro"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:329
+msgid "¿Tus clientes minoristas o autónomos compran por primera vez sin tener el rol asignado de antemano, o usas el nuevo Checkout de Bloques de WooCommerce?"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:332
+msgid "Selector Fiscal en Vivo en Checkout Blocks (React) y Clásico:"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:332
+msgid "El comprador elige en el propio checkout si es Particular, Minorista con Recargo de Equivalencia o Profesional/Empresa con IRPF y el carrito se recalcula al instante sin recargar."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:333
+msgid "Recargo de Equivalencia Multitasa + Gastos de Envío:"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:333
+msgid "Desglosa automáticamente carritos mixtos con productos al 21% (+5,2%), 10% (+1,4%), 4% (+0,5%) y aplica el recargo correspondiente al envío."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:334
+msgid "Retención de IRPF para Autónomos (-15% y -7%):"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:334
+msgid "Descuenta automáticamente el IRPF sobre la base imponible neta solo cuando el comprador es Empresa o Autónomo en España."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:335
+msgid "Integración Nativa con WooCommerce PDF Invoices & Packing Slips:"
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:335
+msgid "Imprime el NIF/CIF, el régimen fiscal y las líneas desglosadas de R.E. e IRPF directamente en tus facturas PDF."
+msgstr ""
+
+#: includes/class-rfes-admin-settings.php:339
+msgid "Conseguir Add-on Pro (Descarga Instantánea) →"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:92
+#: includes/class-rfes-classic-checkout.php:226
+#: includes/class-rfes-classic-checkout.php:513
+msgid "NIF / NIE / CIF"
+msgstr ""
+
+#. translators: %s: field label (e.g. NIF / NIE / CIF)
+#: includes/class-rfes-classic-checkout.php:107
+#, php-format
+msgid "%s (opcional)"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:116
+msgid "Formato: 12345678Z (DNI), X1234567L (NIE) o B12345678 (CIF)"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:227
+msgid "Ej: 12345678Z o B12345678"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:291
+msgid "Por favor, introduce tu NIF, NIE o CIF para continuar con el régimen fiscal seleccionado."
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:304
+msgid "Según el Art. 149 de la Ley del IVA, las sociedades mercantiles (CIF de S.L., S.A., etc.) no pueden tributar en Recargo de Equivalencia (reservado a personas físicas autónomas o Comunidades de Bienes)."
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:436
+#: includes/class-rfes-role-manager.php:49
+msgid "Minorista con Recargo de Equivalencia"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:438
+msgid "Profesional / Empresa con Retención IRPF"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:440
+msgid "Empresa / Profesional (Factura con NIF/CIF)"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:443
+msgid "Particular / Régimen General IVA"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:467
+msgid "Datos Fiscales España:"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:471
+#: includes/class-rfes-classic-checkout.php:545
+#: includes/class-rfes-classic-checkout.php:550
+msgid "NIF / NIE / CIF:"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:477
+msgid "Régimen:"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:483
+msgid "Total Recargo Equivalencia:"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:489
+msgid "Retención IRPF Aplicada:"
+msgstr ""
+
+#: includes/class-rfes-classic-checkout.php:546
+#: includes/class-rfes-classic-checkout.php:552
+msgid "Régimen Fiscal:"
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:76
+msgid "El campo NIF / NIE / CIF está vacío."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:86
+msgid "El NIF / NIE / CIF español debe tener exactamente 9 caracteres."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:111
+msgid "La letra de control del DNI / NIF no es correcta."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:141
+msgid "La letra de control del NIE no es correcta."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:167
+msgid "El dígito o letra de control del NIF especial (K/L/M) no es válido."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:212
+msgid "El carácter de control del CIF no es válido."
+msgstr ""
+
+#: includes/class-rfes-nif-validator.php:221
+msgid "El formato del NIF / NIE / CIF introducido no es válido."
+msgstr ""
+
+#: includes/class-rfes-role-manager.php:125
+msgid "Fiskalyn — Datos fiscales del cliente (WooCommerce)"
+msgstr ""
+
+#: includes/class-rfes-role-manager.php:128
+msgid "NIF / NIE / CIF Fiscal"
+msgstr ""
+
+#: includes/class-rfes-role-manager.php:132
+msgid "Identificador fiscal del cliente que se precargará automáticamente en sus pedidos de WooCommerce."
+msgstr ""
+
+#: includes/class-rfes-role-manager.php:137
+msgid "Régimen de Recargo de Equivalencia"
+msgstr ""
+
+#: includes/class-rfes-role-manager.php:141
+msgid "Aplicar automáticamente el Recargo de Equivalencia a las compras de este cliente (si su dirección está en Península o Baleares)."
+msgstr ""
+
+#: includes/class-rfes-tax-calculator.php:196
+msgid "Recargo de Equivalencia ({rate}% s/ {base})"
+msgstr ""

@@ -6,7 +6,7 @@
  * renders fiscal fields on the WordPress user edit screen, and determines whether
  * a logged-in customer has Recargo de Equivalencia enabled by role or user meta.
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,7 +46,7 @@ class RFES_Role_Manager {
 
 		add_role(
 			self::ROLE_SLUG,
-			__( 'Minorista con Recargo de Equivalencia', 'recargo-equivalencia-nif-for-woocommerce' ),
+			__( 'Minorista con Recargo de Equivalencia', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			$capabilities
 		);
 	}
@@ -122,23 +122,23 @@ class RFES_Role_Manager {
 
 		wp_nonce_field( 'rfes_save_user_fiscal_profile', 'rfes_user_fiscal_nonce' );
 		?>
-		<h2><?php esc_html_e( 'Fiscalidad B2B España (WooCommerce)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></h2>
+		<h2><?php esc_html_e( 'Fiskalyn — Datos fiscales del cliente (WooCommerce)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><label for="rfes_user_tax_id"><?php esc_html_e( 'NIF / NIE / CIF Fiscal', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+				<th><label for="rfes_user_tax_id"><?php esc_html_e( 'NIF / NIE / CIF Fiscal', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 				<td>
 					<input type="text" name="rfes_user_tax_id" id="rfes_user_tax_id" value="<?php echo esc_attr( $tax_id ); ?>" class="regular-text" placeholder="12345678Z" />
 					<p class="description">
-						<?php esc_html_e( 'Identificador fiscal del cliente que se precargará automáticamente en sus pedidos de WooCommerce.', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+						<?php esc_html_e( 'Identificador fiscal del cliente que se precargará automáticamente en sus pedidos de WooCommerce.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 					</p>
 				</td>
 			</tr>
 			<tr>
-				<th><?php esc_html_e( 'Régimen de Recargo de Equivalencia', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+				<th><?php esc_html_e( 'Régimen de Recargo de Equivalencia', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 				<td>
 					<label for="rfes_user_apply_re">
 						<input type="checkbox" name="rfes_user_apply_re" id="rfes_user_apply_re" value="yes" <?php checked( 'yes' === $apply_re || $has_role ); ?> />
-						<?php esc_html_e( 'Aplicar automáticamente el Recargo de Equivalencia a las compras de este cliente (si su dirección está en Península o Baleares).', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+						<?php esc_html_e( 'Aplicar automáticamente el Recargo de Equivalencia a las compras de este cliente (si su dirección está en Península o Baleares).', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 					</label>
 				</td>
 			</tr>

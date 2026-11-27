@@ -1,4 +1,4 @@
-# Nexo – Recargo de Equivalencia y NIF/CIF for WooCommerce
+# Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce
 
 Free WooCommerce plugin for Spanish B2B stores:
 
@@ -6,7 +6,7 @@ Free WooCommerce plugin for Spanish B2B stores:
 - Validates Spanish **NIF, NIE and CIF** tax IDs algorithmically at checkout and blocks Recargo de Equivalencia for corporate CIFs (Art. 149 LIVA).
 - Works with both the **Checkout Block** and the classic checkout, and stores order data through the HPOS-compatible `WC_Order` API.
 
-The plugin lives in [`recargo-equivalencia-nif-for-woocommerce/`](recargo-equivalencia-nif-for-woocommerce/). See its [`readme.txt`](recargo-equivalencia-nif-for-woocommerce/readme.txt) for full details.
+The plugin lives in [`fiskalyn-recargo-equivalencia-for-woocommerce/`](fiskalyn-recargo-equivalencia-for-woocommerce/). See its [`readme.txt`](fiskalyn-recargo-equivalencia-for-woocommerce/readme.txt) for full details.
 
 ## Requirements
 
@@ -16,11 +16,11 @@ The plugin lives in [`recargo-equivalencia-nif-for-woocommerce/`](recargo-equiva
 
 ## Installation
 
-Download this repository as a ZIP, or copy the `recargo-equivalencia-nif-for-woocommerce` folder to `wp-content/plugins/`, then activate it and go to **WooCommerce → Fiscalidad España**.
+Download this repository as a ZIP, or copy the `fiskalyn-recargo-equivalencia-for-woocommerce` folder to `wp-content/plugins/`, then activate it and go to **WooCommerce → Fiscalidad España**.
 
 ## Pro add-on
 
-Live fiscal regime selector in the Checkout Block, multi-rate Recargo de Equivalencia (21/10/4 %), IRPF withholding and PDF invoice integration are available in the separate Pro add-on: <https://payhip.com/NexoWP>.
+Live fiscal regime selector in the Checkout Block, multi-rate Recargo de Equivalencia (21/10/4 %), IRPF withholding and PDF invoice integration are available in the separate Pro add-on: <https://payhip.com/b/qKVUM>.
 
 ## Disclaimer
 

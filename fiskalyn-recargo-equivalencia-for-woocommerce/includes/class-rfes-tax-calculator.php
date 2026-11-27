@@ -11,7 +11,7 @@
  *    injected via $cart->add_fee( $label, $quota, false ) ($taxable = false) so stores
  *    with 'woocommerce_prices_include_tax = yes' never suffer base erosion.
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -193,7 +193,7 @@ class RFES_Tax_Calculator {
 		$gen_re   = isset( $settings['re_general_rate'] ) ? (float) str_replace( ',', '.', $settings['re_general_rate'] ) : 5.2;
 		$label    = ! empty( $settings['re_fee_label'] )
 			? $settings['re_fee_label']
-			: __( 'Recargo de Equivalencia ({rate}% s/ {base})', 'recargo-equivalencia-nif-for-woocommerce' );
+			: __( 'Recargo de Equivalencia ({rate}% s/ {base})', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 
 		$map = array(
 			'general' => array(

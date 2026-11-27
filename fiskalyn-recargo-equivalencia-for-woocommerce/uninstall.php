@@ -1,11 +1,11 @@
 <?php
 /**
- * Uninstall handler for Recargo de Equivalencia y NIF/CIF for WooCommerce.
+ * Uninstall handler for Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce.
  *
  * Removes plugin options and custom user role only if the administrator
  * explicitly enabled 'delete_data_on_uninstall' in settings.
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

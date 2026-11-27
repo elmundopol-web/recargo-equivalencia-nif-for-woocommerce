@@ -1,4 +1,4 @@
-=== Nexo – Recargo de Equivalencia y NIF/CIF for WooCommerce ===
+=== Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce ===
 Contributors: polmichael
 Tags: woocommerce, recargo de equivalencia, nif, cif, spain tax
 Requires at least: 6.2
@@ -12,7 +12,7 @@ Spain B2B tax plugin for WooCommerce: apply Recargo de Equivalencia by role and 
 
 == Description ==
 
-**Nexo – Recargo de Equivalencia y NIF/CIF for WooCommerce** provides clean, lightweight, and 100% **HPOS (`custom_order_tables`)** and **Checkout Blocks (`cart_checkout_blocks`)** compatible Spanish B2B tax management for WooCommerce stores selling in Spain.
+**Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce** provides clean, lightweight, and 100% **HPOS (`custom_order_tables`)** and **Checkout Blocks (`cart_checkout_blocks`)** compatible Spanish B2B tax management for WooCommerce stores selling in Spain.
 
 Designed specifically for Spanish wholesale and B2B/B2C hybrid stores, it automates the mandatory **Recargo de Equivalencia** VAT surcharge for retail merchants (*comerciantes minoristas autónomos*) and adds official algorithmic verification for Spanish tax identification numbers (**NIF, DNI, NIE, and CIF**).
 
@@ -38,7 +38,7 @@ For stores and agencies needing live customer self-selection at checkout, multi-
 
 == Installation ==
 
-1. Upload `recargo-equivalencia-nif-for-woocommerce.zip` via **Plugins > Add New > Upload Plugin** in your WordPress Admin dashboard.
+1. Upload `fiskalyn-recargo-equivalencia-for-woocommerce.zip` via **Plugins > Add New > Upload Plugin** in your WordPress Admin dashboard.
 2. Activate the plugin through the **Plugins** menu.
 3. Go to **WooCommerce > Fiscalidad España** to configure your **NIF / NIE / CIF** validation rules and the roles subject to **Recargo de Equivalencia**.
 

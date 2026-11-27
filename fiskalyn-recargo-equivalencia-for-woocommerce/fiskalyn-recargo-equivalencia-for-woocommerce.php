@@ -1,21 +1,19 @@
 <?php
 /**
- * Plugin Name:       Nexo – Recargo de Equivalencia y NIF/CIF for WooCommerce
- * Plugin URI:        https://wordpress.org/plugins/recargo-equivalencia-nif-for-woocommerce/
- * Description:       Fiscalidad B2B España para WooCommerce: aplica el Recargo de Equivalencia por rol de cliente minorista (con filtro geográfico Península/Baleares) y añade validación algorítmica oficial de NIF, NIE y CIF en el checkout. 100% compatible con HPOS.
+ * Plugin Name:       Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce
+ * Description:       Fiskalyn para WooCommerce: aplica el Recargo de Equivalencia por rol de cliente minorista (con filtro geográfico Península/Baleares) y añade validación algorítmica oficial de NIF, NIE y CIF en el checkout. 100% compatible con HPOS.
  * Version:           1.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
- * Author:            Fiscalidad B2B España
- * Author URI:        https://payhip.com/NexoWP
+ * Author:            polmichael
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       recargo-equivalencia-nif-for-woocommerce
+ * Text Domain:       fiskalyn-recargo-equivalencia-for-woocommerce
  * WC requires at least: 8.0
  * WC tested up to:   11.3
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,7 +25,7 @@ define( 'RFES_PLUGIN_FILE', __FILE__ );
 define( 'RFES_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RFES_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'RFES_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
-define( 'RFES_PRO_UPGRADE_URL', 'https://payhip.com/NexoWP' );
+define( 'RFES_PRO_UPGRADE_URL', 'https://payhip.com/b/qKVUM' );
 
 /**
  * Declare explicit compatibility with WooCommerce HPOS (custom_order_tables)
@@ -44,7 +42,7 @@ add_action(
 );
 
 /**
- * Main Bootstrap Class for Recargo de Equivalencia y NIF/CIF for WooCommerce (Free Core).
+ * Main Bootstrap Class for Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce (Free Core).
  */
 final class RFES_Plugin {
 
@@ -178,7 +176,7 @@ final class RFES_Plugin {
 			return;
 		}
 		echo '<div class="notice notice-error"><p>';
-		echo esc_html__( 'Recargo de Equivalencia y NIF/CIF requiere que WooCommerce esté instalado y activo.', 'recargo-equivalencia-nif-for-woocommerce' );
+		echo esc_html__( 'Recargo de Equivalencia y NIF/CIF requiere que WooCommerce esté instalado y activo.', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 		echo '</p></div>';
 	}
 
@@ -191,12 +189,12 @@ final class RFES_Plugin {
 	public function filter_action_links( $links ) {
 		$settings_url = admin_url( 'admin.php?page=rfes-fiscalidad-espana' );
 		$custom       = array(
-			'settings' => '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Ajustes Fiscales', 'recargo-equivalencia-nif-for-woocommerce' ) . '</a>',
+			'settings' => '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Ajustes Fiscales', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . '</a>',
 		);
 
 		if ( ! self::is_pro_addon_active() ) {
 			$pro_url       = apply_filters( 'rfes_pro_upgrade_url', RFES_PRO_UPGRADE_URL );
-			$custom['pro'] = '<a href="' . esc_url( $pro_url ) . '" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;">' . esc_html__( 'Versión Pro (Bloques + IRPF + Multitasa)', 'recargo-equivalencia-nif-for-woocommerce' ) . '</a>';
+			$custom['pro'] = '<a href="' . esc_url( $pro_url ) . '" target="_blank" rel="noopener noreferrer" style="color:#0f766e;font-weight:700;">' . esc_html__( 'Versión Pro (Bloques + IRPF + Multitasa)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) . '</a>';
 		}
 
 		return array_merge( $custom, $links );

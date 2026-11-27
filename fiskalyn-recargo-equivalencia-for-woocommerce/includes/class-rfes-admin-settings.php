@@ -1,12 +1,12 @@
 <?php
 /**
- * Admin Settings Page for Recargo de Equivalencia y NIF/CIF for WooCommerce (Free Core).
+ * Admin Settings Page for Fiskalyn – Recargo de Equivalencia y NIF/CIF for WooCommerce (Free Core).
  *
  * Located under WooCommerce -> Fiscalidad España.
  * Exposes extensible tabs ('rfes_admin_tabs' and 'rfes_render_admin_tab_{$tab}')
  * so the Pro Add-on attaches seamlessly without duplicating menu entries.
  *
- * @package Recargo_Equivalencia_NIF_For_WooCommerce
+ * @package Fiskalyn_Recargo_Equivalencia_For_WooCommerce
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,8 +30,8 @@ class RFES_Admin_Settings {
 	public function register_submenu() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Fiscalidad B2B España (Recargo de Equivalencia y NIF/CIF)', 'recargo-equivalencia-nif-for-woocommerce' ),
-			__( 'Fiscalidad España', 'recargo-equivalencia-nif-for-woocommerce' ),
+			__( 'Fiskalyn (Recargo de Equivalencia y NIF/CIF)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
+			__( 'Fiscalidad España', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			'manage_woocommerce',
 			'rfes-fiscalidad-espana',
 			array( $this, 'render_settings_page' )
@@ -99,7 +99,7 @@ class RFES_Admin_Settings {
 		add_settings_error(
 			'rfes_notices',
 			'rfes_settings_saved',
-			__( 'Ajustes de Fiscalidad España guardados correctamente.', 'recargo-equivalencia-nif-for-woocommerce' ),
+			__( 'Ajustes de Fiscalidad España guardados correctamente.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 			'updated'
 		);
 	}
@@ -109,7 +109,7 @@ class RFES_Admin_Settings {
 	 */
 	public function render_settings_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'No tienes permisos suficientes para acceder a esta página.', 'recargo-equivalencia-nif-for-woocommerce' ) );
+			wp_die( esc_html__( 'No tienes permisos suficientes para acceder a esta página.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -118,11 +118,11 @@ class RFES_Admin_Settings {
 		$settings   = RFES_Plugin::get_settings();
 
 		$default_tabs = array(
-			'general' => __( '1. Recargo de Equivalencia y NIF/CIF', 'recargo-equivalencia-nif-for-woocommerce' ),
+			'general' => __( '1. Recargo de Equivalencia y NIF/CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ),
 		);
 
 		if ( ! $is_pro ) {
-			$default_tabs['pro_info'] = __( '2. Selector en Bloques, Multitasa e IRPF (Pro)', 'recargo-equivalencia-nif-for-woocommerce' );
+			$default_tabs['pro_info'] = __( '2. Selector en Bloques, Multitasa e IRPF (Pro)', 'fiskalyn-recargo-equivalencia-for-woocommerce' );
 		}
 
 		$tabs = apply_filters( 'rfes_admin_tabs', $default_tabs, $is_pro );
@@ -131,15 +131,15 @@ class RFES_Admin_Settings {
 			<div class="rfes-header">
 				<div>
 					<span class="rfes-badge-es">ESPAÑA B2B · HPOS</span>
-					<h1><?php esc_html_e( 'Fiscalidad B2B España — Recargo de Equivalencia y NIF/CIF', 'recargo-equivalencia-nif-for-woocommerce' ); ?></h1>
-					<p><?php esc_html_e( 'Gestión fiscal para WooCommerce compatible con HPOS: Recargo de Equivalencia con filtro geográfico (Península/Baleares) y validación algorítmica de NIF, NIE y CIF.', 'recargo-equivalencia-nif-for-woocommerce' ); ?></p>
+					<h1><?php esc_html_e( 'Fiskalyn — Recargo de Equivalencia y NIF/CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></h1>
+					<p><?php esc_html_e( 'Gestión fiscal para WooCommerce compatible con HPOS: Recargo de Equivalencia con filtro geográfico (Península/Baleares) y validación algorítmica de NIF, NIE y CIF.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></p>
 				</div>
 				<div class="rfes-version-box">
 					<span>v<?php echo esc_html( RFES_VERSION ); ?></span>
 					<?php if ( $is_pro ) : ?>
-						<span class="rfes-pill-pro"><?php esc_html_e( 'ADD-ON PRO ACTIVO', 'recargo-equivalencia-nif-for-woocommerce' ); ?></span>
+						<span class="rfes-pill-pro"><?php esc_html_e( 'ADD-ON PRO ACTIVO', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></span>
 					<?php else : ?>
-						<span class="rfes-pill-free"><?php esc_html_e( 'VERSIÓN FREE', 'recargo-equivalencia-nif-for-woocommerce' ); ?></span>
+						<span class="rfes-pill-free"><?php esc_html_e( 'VERSIÓN FREE', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></span>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -189,23 +189,23 @@ class RFES_Admin_Settings {
 			<form method="post" action="">
 				<?php wp_nonce_field( 'rfes_save_settings_action', 'rfes_settings_nonce' ); ?>
 
-				<h2><?php esc_html_e( 'A. Configuración del Recargo de Equivalencia (Por Rol de Usuario)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></h2>
+				<h2><?php esc_html_e( 'A. Configuración del Recargo de Equivalencia (Por Rol de Usuario)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></h2>
 				<p class="description">
-					<?php esc_html_e( 'El Recargo de Equivalencia se aplica automáticamente sobre la base imponible neta post-descuento solo cuando la dirección fiscal/envío está en España (excluyendo Canarias, Ceuta y Melilla).', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+					<?php esc_html_e( 'El Recargo de Equivalencia se aplica automáticamente sobre la base imponible neta post-descuento solo cuando la dirección fiscal/envío está en España (excluyendo Canarias, Ceuta y Melilla).', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 				</p>
 
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Activar Recargo de Equivalencia', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Activar Recargo de Equivalencia', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="enable_recargo" value="yes" <?php checked( $settings['enable_recargo'], 'yes' ); ?> />
-								<?php esc_html_e( 'Aplicar Recargo de Equivalencia a los clientes minoristas asignados', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Aplicar Recargo de Equivalencia a los clientes minoristas asignados', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Roles sujetos a Recargo de Equivalencia', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Roles sujetos a Recargo de Equivalencia', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<fieldset>
 								<?php foreach ( $all_roles as $role_key => $role_data ) : ?>
@@ -215,38 +215,38 @@ class RFES_Admin_Settings {
 									</label><br>
 								<?php endforeach; ?>
 								<p class="description">
-									<?php esc_html_e( 'También puedes activar el Recargo de Equivalencia para un cliente individual desde Usuarios -> Editar Usuario.', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+									<?php esc_html_e( 'También puedes activar el Recargo de Equivalencia para un cliente individual desde Usuarios -> Editar Usuario.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 								</p>
 							</fieldset>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="re_general_iva"><?php esc_html_e( 'Tramo IVA General (%)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="re_general_iva"><?php esc_html_e( 'Tramo IVA General (%)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="text" id="re_general_iva" name="re_general_iva" value="<?php echo esc_attr( $settings['re_general_iva'] ); ?>" class="small-text" /> %
 							&rarr;
-							<label for="re_general_rate"><strong><?php esc_html_e( 'Recargo Equivalencia (%):', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong></label>
+							<label for="re_general_rate"><strong><?php esc_html_e( 'Recargo Equivalencia (%):', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong></label>
 							<input type="text" id="re_general_rate" name="re_general_rate" value="<?php echo esc_attr( $settings['re_general_rate'] ); ?>" class="small-text" /> %
 							<p class="description">
-								<?php esc_html_e( 'Por defecto en España: productos con 21% de IVA llevan un +5,2% de Recargo de Equivalencia.', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Por defecto en España: productos con 21% de IVA llevan un +5,2% de Recargo de Equivalencia.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="re_fee_label"><?php esc_html_e( 'Formato del Concepto en Carrito y Factura', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="re_fee_label"><?php esc_html_e( 'Formato del Concepto en Carrito y Factura', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="text" id="re_fee_label" name="re_fee_label" value="<?php echo esc_attr( $settings['re_fee_label'] ); ?>" class="regular-text" style="width:100%;max-width:420px;" />
 							<p class="description">
-								<?php esc_html_e( 'Variables disponibles: {rate} (porcentaje R.E., ej: 5,2), {base} (base imponible neta del tramo), {iva} (tipo de IVA, ej: 21).', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Variables disponibles: {rate} (porcentaje R.E., ej: 5,2), {base} (base imponible neta del tramo), {iva} (tipo de IVA, ej: 21).', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Restricción Legal Art. 149 Ley del IVA', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Restricción Legal Art. 149 Ley del IVA', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="block_corporate_cif_re" value="yes" <?php checked( $settings['block_corporate_cif_re'], 'yes' ); ?> />
-								<?php esc_html_e( 'Impedir aplicar Recargo de Equivalencia si el cliente introduce un CIF de Sociedad Mercantil (S.L., S.A., etc.)', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Impedir aplicar Recargo de Equivalencia si el cliente introduce un CIF de Sociedad Mercantil (S.L., S.A., etc.)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
@@ -254,54 +254,54 @@ class RFES_Admin_Settings {
 
 				<hr>
 
-				<h2><?php esc_html_e( 'B. Campo y Validación Algorítmica de NIF / NIE / CIF', 'recargo-equivalencia-nif-for-woocommerce' ); ?></h2>
+				<h2><?php esc_html_e( 'B. Campo y Validación Algorítmica de NIF / NIE / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Mostrar Campo NIF / NIE / CIF', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Mostrar Campo NIF / NIE / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="enable_nif_field" value="yes" <?php checked( $settings['enable_nif_field'], 'yes' ); ?> />
-								<?php esc_html_e( 'Añadir campo NIF / NIE / CIF en los datos de facturación del checkout y guardarlo en el pedido (HPOS)', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Añadir campo NIF / NIE / CIF en los datos de facturación del checkout y guardarlo en el pedido (HPOS)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="nif_field_label"><?php esc_html_e( 'Etiqueta del Campo', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="nif_field_label"><?php esc_html_e( 'Etiqueta del Campo', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="text" id="nif_field_label" name="nif_field_label" value="<?php echo esc_attr( $settings['nif_field_label'] ); ?>" class="regular-text" />
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="nif_field_placeholder"><?php esc_html_e( 'Texto de Ejemplo (Placeholder)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="nif_field_placeholder"><?php esc_html_e( 'Texto de Ejemplo (Placeholder)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 						<td>
 							<input type="text" id="nif_field_placeholder" name="nif_field_placeholder" value="<?php echo esc_attr( $settings['nif_field_placeholder'] ); ?>" class="regular-text" />
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="nif_requirement"><?php esc_html_e( 'Obligatoriedad del NIF / CIF', 'recargo-equivalencia-nif-for-woocommerce' ); ?></label></th>
+						<th scope="row"><label for="nif_requirement"><?php esc_html_e( 'Obligatoriedad del NIF / CIF', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></label></th>
 						<td>
 							<select id="nif_requirement" name="nif_requirement">
-								<option value="required_for_re" <?php selected( $settings['nif_requirement'], 'required_for_re' ); ?>><?php esc_html_e( 'Obligatorio solo cuando aplica Recargo de Equivalencia (Opcional para particulares)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></option>
-								<option value="always" <?php selected( $settings['nif_requirement'], 'always' ); ?>><?php esc_html_e( 'Obligatorio siempre para todos los compradores', 'recargo-equivalencia-nif-for-woocommerce' ); ?></option>
-								<option value="optional" <?php selected( $settings['nif_requirement'], 'optional' ); ?>><?php esc_html_e( 'Opcional siempre', 'recargo-equivalencia-nif-for-woocommerce' ); ?></option>
+								<option value="required_for_re" <?php selected( $settings['nif_requirement'], 'required_for_re' ); ?>><?php esc_html_e( 'Obligatorio solo cuando aplica Recargo de Equivalencia (Opcional para particulares)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></option>
+								<option value="always" <?php selected( $settings['nif_requirement'], 'always' ); ?>><?php esc_html_e( 'Obligatorio siempre para todos los compradores', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></option>
+								<option value="optional" <?php selected( $settings['nif_requirement'], 'optional' ); ?>><?php esc_html_e( 'Opcional siempre', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></option>
 							</select>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Validación Oficial AEAT (Módulo 23 y CIF)', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Validación Oficial AEAT (Módulo 23 y CIF)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="validate_spanish_nif" value="yes" <?php checked( $settings['validate_spanish_nif'], 'yes' ); ?> />
-								<?php esc_html_e( 'Verificar algorítmicamente la letra o dígito de control de DNI, NIE y CIF cuando el país de facturación es España (ES)', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Verificar algorítmicamente la letra o dígito de control de DNI, NIE y CIF cuando el país de facturación es España (ES)', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Limpieza al Desinstalar', 'recargo-equivalencia-nif-for-woocommerce' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Limpieza al Desinstalar', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></th>
 						<td>
 							<label>
 								<input type="checkbox" name="delete_data_on_uninstall" value="yes" <?php checked( $settings['delete_data_on_uninstall'], 'yes' ); ?> />
-								<?php esc_html_e( 'Eliminar ajustes del plugin y el rol minorista si se desinstala el plugin', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Eliminar ajustes del plugin y el rol minorista si se desinstala el plugin', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 							</label>
 						</td>
 					</tr>
@@ -309,7 +309,7 @@ class RFES_Admin_Settings {
 
 				<p class="submit">
 					<button type="submit" name="rfes_save_free_settings" class="button button-primary button-large">
-						<?php esc_html_e( 'Guardar Ajustes Fiscales', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+						<?php esc_html_e( 'Guardar Ajustes Fiscales', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 					</button>
 				</p>
 			</form>
@@ -324,19 +324,19 @@ class RFES_Admin_Settings {
 		$pro_url = apply_filters( 'rfes_pro_upgrade_url', RFES_PRO_UPGRADE_URL );
 		?>
 		<div class="rfes-card rfes-pro-card">
-			<h2><?php esc_html_e( 'Automatiza el Checkout de Bloques, Multitasa (21% / 10% / 4% + Envío) y Retención de IRPF con el Add-on Pro', 'recargo-equivalencia-nif-for-woocommerce' ); ?></h2>
+			<h2><?php esc_html_e( 'Automatiza el Checkout de Bloques, Multitasa (21% / 10% / 4% + Envío) y Retención de IRPF con el Add-on Pro', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></h2>
 			<p>
-				<?php esc_html_e( '¿Tus clientes minoristas o autónomos compran por primera vez sin tener el rol asignado de antemano, o usas el nuevo Checkout de Bloques de WooCommerce?', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+				<?php esc_html_e( '¿Tus clientes minoristas o autónomos compran por primera vez sin tener el rol asignado de antemano, o usas el nuevo Checkout de Bloques de WooCommerce?', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 			</p>
 			<ul class="rfes-pro-list">
-				<li>&#10003; <strong><?php esc_html_e( 'Selector Fiscal en Vivo en Checkout Blocks (React) y Clásico:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong> <?php esc_html_e( 'El comprador elige en el propio checkout si es Particular, Minorista con Recargo de Equivalencia o Profesional/Empresa con IRPF y el carrito se recalcula al instante sin recargar.', 'recargo-equivalencia-nif-for-woocommerce' ); ?></li>
-				<li>&#10003; <strong><?php esc_html_e( 'Recargo de Equivalencia Multitasa + Gastos de Envío:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Desglosa automáticamente carritos mixtos con productos al 21% (+5,2%), 10% (+1,4%), 4% (+0,5%) y aplica el recargo correspondiente al envío.', 'recargo-equivalencia-nif-for-woocommerce' ); ?></li>
-				<li>&#10003; <strong><?php esc_html_e( 'Retención de IRPF para Autónomos (-15% y -7%):', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Descuenta automáticamente el IRPF sobre la base imponible neta solo cuando el comprador es Empresa o Autónomo en España.', 'recargo-equivalencia-nif-for-woocommerce' ); ?></li>
-				<li>&#10003; <strong><?php esc_html_e( 'Integración Nativa con WooCommerce PDF Invoices & Packing Slips:', 'recargo-equivalencia-nif-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Imprime el NIF/CIF, el régimen fiscal y las líneas desglosadas de R.E. e IRPF directamente en tus facturas PDF.', 'recargo-equivalencia-nif-for-woocommerce' ); ?></li>
+				<li>&#10003; <strong><?php esc_html_e( 'Selector Fiscal en Vivo en Checkout Blocks (React) y Clásico:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong> <?php esc_html_e( 'El comprador elige en el propio checkout si es Particular, Minorista con Recargo de Equivalencia o Profesional/Empresa con IRPF y el carrito se recalcula al instante sin recargar.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></li>
+				<li>&#10003; <strong><?php esc_html_e( 'Recargo de Equivalencia Multitasa + Gastos de Envío:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Desglosa automáticamente carritos mixtos con productos al 21% (+5,2%), 10% (+1,4%), 4% (+0,5%) y aplica el recargo correspondiente al envío.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></li>
+				<li>&#10003; <strong><?php esc_html_e( 'Retención de IRPF para Autónomos (-15% y -7%):', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Descuenta automáticamente el IRPF sobre la base imponible neta solo cuando el comprador es Empresa o Autónomo en España.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></li>
+				<li>&#10003; <strong><?php esc_html_e( 'Integración Nativa con WooCommerce PDF Invoices & Packing Slips:', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></strong> <?php esc_html_e( 'Imprime el NIF/CIF, el régimen fiscal y las líneas desglosadas de R.E. e IRPF directamente en tus facturas PDF.', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?></li>
 			</ul>
 			<p style="margin-top:20px;">
 				<a href="<?php echo esc_url( $pro_url ); ?>" class="button button-primary button-hero" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Conseguir Add-on Pro (Descarga Instantánea) →', 'recargo-equivalencia-nif-for-woocommerce' ); ?>
+					<?php esc_html_e( 'Conseguir Add-on Pro (Descarga Instantánea) →', 'fiskalyn-recargo-equivalencia-for-woocommerce' ); ?>
 				</a>
 			</p>
 		</div>
